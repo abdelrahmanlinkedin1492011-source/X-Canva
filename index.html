@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101512"><meta name="description" content="Canvas X - مساحة رسم رقمية مجانية">
+<title>Canvas X</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="brand" id="homeBtn" aria-label="Canvas X"><span class="brand-mark">X</span><span>CANVAS <b>X</b></span></button>
+  <div class="top-actions">
+    <button class="icon-btn" id="undoBtn" title="تراجع">↶</button><button class="icon-btn" id="redoBtn" title="إعادة">↷</button>
+    <button class="icon-btn" id="clearBtn" title="مسح اللوحة">⌫</button>
+    <button class="save-btn" id="saveBtn">حفظ الصورة</button>
+    <button class="icon-btn" id="moreBtn" title="المزيد">⋯</button>
+  </div>
+</header>
+<main class="workspace">
+  <aside class="tool-rail" aria-label="أدوات الرسم">
+    <button class="tool active" data-tool="brush" title="فرشاة">✎</button>
+    <button class="tool" data-tool="eraser" title="ممحاة">◩</button>
+    <button class="tool" data-tool="line" title="خط مستقيم">／</button>
+    <button class="tool" data-tool="rectangle" title="مستطيل">▱</button>
+    <button class="tool" data-tool="circle" title="دائرة">◯</button>
+    <button class="tool" data-tool="fill" title="تعبئة الخلفية">▧</button>
+    <button class="tool" data-tool="eyedropper" title="قطّارة">⌖</button>
+    <span class="rail-divider"></span>
+    <button class="tool" id="colorOpen" title="اللون"><span class="color-dot" id="currentColor"></span></button>
+    <button class="tool" id="brushOpen" title="الفرش">☷</button>
+    <button class="tool" id="layersOpen" title="الطبقات">▤</button>
+  </aside>
+  <section class="canvas-stage">
+    <div class="canvas-wrap" id="canvasWrap"><canvas id="paintCanvas" width="1600" height="1000"></canvas></div>
+    <div class="hint" id="hint">ابدأ الرسم هنا ✨</div>
+  </section>
+</main>
+<footer class="bottom-bar">
+  <div class="quick-group"><span class="label">الحجم</span><input id="sizeRange" type="range" min="1" max="100" value="12"><output id="sizeValue">12</output></div>
+  <div class="quick-group"><span class="label">الشفافية</span><input id="opacityRange" type="range" min="1" max="100" value="100"><output id="opacityValue">100%</output></div>
+  <button class="panel-btn" id="brushPanelBtn">🖌 الفرش</button>
+  <button class="panel-btn" id="colorPanelBtn">🎨 الألوان</button>
+</footer>
+<section class="drawer hidden" id="brushDrawer">
+  <div class="drawer-head"><b>اختيار الفرشاة</b><button class="close-btn" data-close="brushDrawer">×</button></div>
+  <div class="brush-grid">
+    <button class="brush-choice selected" data-brush="round"><i>●</i> ناعمة</button>
+    <button class="brush-choice" data-brush="pencil"><i>✎</i> قلم رصاص</button>
+    <button class="brush-choice" data-brush="marker"><i>▰</i> ماركر</button>
+    <button class="brush-choice" data-brush="calligraphy"><i>╱</i> خط عربي</button>
+    <button class="brush-choice" data-brush="spray"><i>⁙</i> بخاخ</button>
+    <button class="brush-choice" data-brush="pixel"><i>▦</i> مربعة</button>
+  </div>
+</section>
+<section class="drawer hidden" id="colorDrawer">
+  <div class="drawer-head"><b>الألوان</b><button class="close-btn" data-close="colorDrawer">×</button></div>
+  <div class="color-row"><input type="color" id="colorPicker" value="#202020"><span>لون مخصص</span></div>
+  <div class="swatches" id="swatches"></div>
+</section>
+<section class="drawer hidden" id="layersDrawer">
+  <div class="drawer-head"><b>الطبقات</b><button class="close-btn" data-close="layersDrawer">×</button></div>
+  <p class="drawer-note">إدارة الطبقات قيد التطوير. مساحة الرسم الحالية تعمل على طبقة واحدة.</p>
+</section>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body></html>
